@@ -1,0 +1,32 @@
+{
+  "rewrites": [
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/sitemap"
+    },
+    {
+      "source": "/vehicles/:id",
+      "destination": "/api/page?p=vehicle&id=:id"
+    },
+    {
+      "source": "/:p(shop|cars-under-10k|refinance|sell-my-car|insurance|warranty|get-approved|faq)",
+      "destination": "/api/page?p=:p"
+    }
+  ],
+  "functions": {
+    "api/page.js": {
+      "includeFiles": "index.html"
+    }
+  },
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    }
+  ]
+}

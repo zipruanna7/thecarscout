@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Allow: /api/photo
+Disallow: /api/
+
+Sitemap: https://www.the-carscout.com/sitemap.xml
