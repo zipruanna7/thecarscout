@@ -1,9 +1,9 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Car Scout v1.16 — Shop, Value, Refinance, Sell, Insure &amp; Finance</title>
+<title>The Car Scout v1.19 — Shop, Value, Refinance, Sell, Insure &amp; Finance</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -283,6 +283,43 @@ footer{background:#061725;margin-top:0}
 .hs-tag:before,.hs-tag:after{content:"";width:20px;height:2px;background:var(--amber);border-radius:2px}
 .hero-svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 22px;margin-top:36px;padding-top:24px;border-top:1px solid #d7dce1;max-width:700px}.hsv{display:flex;align-items:center;gap:10px;background:none;border:0;padding:4px 0;font:inherit;font-size:15px;font-weight:700;color:var(--navy);cursor:pointer;text-align:left;transition:color .15s}.hsv:hover{color:#8a5b00}.hsv-ic{flex:none;width:34px;height:34px;border-radius:9px;background:rgba(245,158,11,.12);color:var(--amber);display:grid;place-items:center}.hsv-ic svg{width:18px;height:18px}.hero .hero-story .hs-p{font-size:14.5px;line-height:1.6;color:#475467;margin:0 auto 12px;max-width:460px}.hero .hero-story .hs-p+.hs-p{margin-bottom:20px}@media(max-width:720px){.hero-svc{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}.hsv{font-size:14px}}
 .hero h1 .gold{color:var(--amber)}.hero-trust{display:flex;flex-wrap:wrap;align-items:center;gap:8px 0;margin-top:22px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#667085}.hero-trust span+span:before{content:'';display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--amber);margin:0 14px;vertical-align:middle}.hero-story{background:#fff;border:1px solid #e4e7ec;border-radius:18px;padding:14px 18px 22px;box-shadow:0 10px 30px rgba(14,23,38,.08)}.hs-photo{border-radius:12px;overflow:hidden;aspect-ratio:4/3;margin-bottom:16px}.hs-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}@media(min-width:1200px){.hero-story{width:400px;padding:12px 18px 18px}.hs-photo{aspect-ratio:16/11;margin-bottom:12px}.hero{padding:96px 0 96px}.hero .hero-story .hs-p{font-size:13.5px;line-height:1.55;margin-bottom:8px}.hero .hero-story .hs-p+.hs-p{margin-bottom:14px}.hs-h{font-size:19px;margin-bottom:8px}.hs-icons{margin-bottom:12px}.hs-ic-badge{width:40px;height:40px}}@media(max-width:720px){.hero-trust{font-size:11px;letter-spacing:.07em;flex-wrap:nowrap;white-space:nowrap}.hero-trust span+span:before{margin:0 9px}}
+/* ===== Cars Under $10K ===== */
+.u10-bar{display:flex;justify-content:flex-end;margin-bottom:12px;min-height:18px}
+.u10-notice{background:#fffaeb;border:1px solid #fedf89;color:#7a4b00;border-radius:10px;padding:12px 16px;font-size:14px;font-weight:600;margin-bottom:14px}
+.u10-badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;border:1px solid}
+.u10-badge.available{color:#067647;background:#ecfdf3;border-color:#abefc6}
+.u10-badge.pending{color:#8a5b00;background:#fffaeb;border-color:#fedf89}
+.u10-badge.sold{color:#475467;background:#f2f4f7;border-color:#d0d5dd}
+.u10-card .vcard-img{position:relative}
+.u10-card .u10-badge{position:absolute;top:10px;left:10px}
+.u10-card.is-sold .vcard-img img{filter:grayscale(.5);opacity:.8}
+.u10-overlay{position:fixed;inset:0;z-index:100;background:rgba(14,23,38,.6);display:flex;align-items:flex-start;justify-content:center;padding:32px 16px;overflow:auto}
+.u10-overlay.hidden{display:none!important}
+.u10-dialog{position:relative;max-width:820px;width:100%;padding:22px}
+.u10-x{position:absolute;top:10px;right:12px;background:#fff;border:1px solid var(--line);width:36px;height:36px;border-radius:50%;font-size:22px;line-height:1;cursor:pointer;color:var(--muted);z-index:2}
+.u10-main{position:relative;border-radius:10px;overflow:hidden;background:var(--body);aspect-ratio:16/10;display:grid;place-items:center;color:var(--muted-d);font-size:44px}
+.u10-main img{width:100%;height:100%;object-fit:cover}
+img[data-u10p]:not([src]){visibility:hidden}
+.u10-nav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--navy);font-size:22px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.u10-nav.prev{left:10px}.u10-nav.next{right:10px}
+.u10-count{position:absolute;bottom:10px;right:10px;background:rgba(14,23,38,.7);color:#fff;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px}
+.u10-thumbs{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px}
+.u10-thumbs button{flex:none;width:76px;height:54px;border-radius:7px;overflow:hidden;border:2px solid transparent;padding:0;cursor:pointer;background:var(--body)}
+.u10-thumbs button.on{border-color:var(--amber)}
+.u10-thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.u10-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin:16px 0 4px;flex-wrap:wrap}
+.u10-head h2{font-size:24px;line-height:1.2;margin:0;color:var(--navy)}
+.u10-price{font-size:28px;font-weight:800;letter-spacing:-.02em;color:var(--navy);white-space:nowrap}
+.u10-sub{font-size:13.5px;color:var(--muted);margin-bottom:16px}
+.u10-sec{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin:18px 0 8px}
+.u10-specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 18px;margin:0}
+.u10-specs div{border-bottom:1px solid var(--line);padding:6px 0}
+.u10-specs dt{font-size:11.5px;color:var(--muted);font-weight:600}
+.u10-specs dd{margin:1px 0 0;font-size:14px;font-weight:700;color:var(--navy);word-break:break-word}
+.u10-text{font-size:14.5px;line-height:1.65;color:#344054;white-space:pre-line}
+.u10-inq{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.u10-inq-h{font-size:19px;margin-bottom:4px;color:var(--navy)}
+@media(max-width:720px){.u10-overlay{padding:12px 8px}.u10-dialog{padding:16px}.u10-specs{grid-template-columns:repeat(2,minmax(0,1fr))}.u10-head h2{font-size:20px}.u10-price{font-size:23px}}
 @media(min-width:1200px){
   .hero-story{position:absolute;top:50%;right:8px;transform:translateY(-50%);width:362px;max-width:40%;margin-top:0}
   .hs-p{max-width:none}
@@ -298,7 +335,7 @@ footer{background:#061725;margin-top:0}
 .ins-add:hover{background:#fdeecb;border-color:var(--teal-d)}
 </style>
 </head>
-<!-- The Car Scout — Build v1.16 -->
+<!-- The Car Scout — Build v1.19 -->
 <body>
 
 <header>
@@ -306,6 +343,7 @@ footer{background:#061725;margin-top:0}
     <div class="logo" onclick="go('home')"><span class="mk"></span> The Car Scout</div>
     <nav class="tabs" id="tabs">
       <span class="tab" data-tab="shop" onclick="go('shop')">Shop Cars</span>
+      <span class="tab" data-tab="under10k" onclick="go('under10k')">Cars Under $10K</span>
       <span class="tab" data-tab="refi" onclick="go('refi')">Refinance</span>
       <span class="tab" data-tab="sell" onclick="go('sell')">Sell My Car</span>
       <span class="tab" data-tab="insurance" onclick="go('insurance')">Insurance</span>
@@ -434,6 +472,40 @@ footer{background:#061725;margin-top:0}
       <div class="msg" id="msg-car"></div>
     </form>
     <div class="ok-panel" id="ok-car" style="padding:24px 10px"><div class="big">✓</div><h3>We're on it!</h3><p>We'll confirm this vehicle's availability and reach out right away.</p><button class="btn btn-ghost" onclick="closeCar()">Done</button></div>
+  </div>
+</div>
+
+<!-- ============ CARS UNDER $10K (listings managed in PointIQOS Auto) ============ -->
+<div class="page" id="page-under10k">
+  <div class="page-hero"><div class="wrap"><div class="eyebrow">Cars Under $10K</div><h1>Reliable rides under $10K</h1><p>Vehicles we list ourselves &mdash; real photos, honest descriptions and straightforward pricing. See one you like? Tap it and ask us anything.</p></div></div>
+  <div class="section"><div class="wrap">
+    <div class="u10-notice" id="u10Notice" style="display:none"></div>
+    <div class="u10-bar"><span class="note" id="u10Count"></span></div>
+    <div id="u10Grid" class="tool-grid"></div>
+    <div id="u10Empty" class="card" style="text-align:center;display:none"><p class="note" id="u10EmptyMsg" style="font-size:15px"></p></div>
+  </div></div>
+</div>
+
+<!-- Cars Under $10K listing detail + inquiry -->
+<div id="u10Modal" class="hidden u10-overlay" onclick="closeListing()">
+  <div class="card u10-dialog" onclick="event.stopPropagation()" role="dialog" aria-modal="true" aria-labelledby="u10Title">
+    <button type="button" class="u10-x" onclick="closeListing()" aria-label="Close">&times;</button>
+    <div id="u10Body"></div>
+    <div class="u10-inq">
+      <h3 class="u10-inq-h" id="u10InqH">Interested in this vehicle?</h3>
+      <p class="note" id="u10InqNote" style="margin-bottom:14px">Send your info and we&rsquo;ll confirm availability and answer your questions.</p>
+      <form id="form-u10" novalidate>
+        <div class="grid">
+          <div class="field"><label>Full Name <span class="req">*</span></label><input name="name" required autocomplete="name"></div>
+          <div class="field"><label>Phone <span class="req">*</span></label><input name="phone" type="tel" placeholder="(317) 555-0100" autocomplete="tel"></div>
+          <div class="field full"><label>Email <span class="req">*</span></label><input name="email" type="email" placeholder="you@email.com" autocomplete="email"></div>
+          <div class="field full"><label>Questions or comments</label><textarea name="note" placeholder="Test drive, trade-in, financing&hellip;"></textarea></div>
+        </div>
+        <div class="foot"><button type="submit" class="btn btn-lg" id="u10Submit">Inquire About This Vehicle</button></div>
+        <div class="msg" id="msg-u10"></div>
+      </form>
+      <div class="ok-panel" id="ok-u10" style="padding:24px 10px"><div class="big">&#10003;</div><h3>We&rsquo;re on it!</h3><p>We&rsquo;ll reach out about this vehicle shortly.</p><button type="button" class="btn" onclick="closeListing()">Back to vehicles</button></div>
+    </div>
   </div>
 </div>
 
@@ -667,18 +739,20 @@ let sb=null; try{ sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY); }c
 document.getElementById('yr').textContent=new Date().getFullYear();
 
 /* ---- tab routing (each tool is its own page) ---- */
-const PAGES=['home','shop','refi','sell','insurance','financing','faq'];
+const PAGES=['home','shop','under10k','refi','sell','insurance','financing','faq'];
 function go(tab){
   if(!PAGES.includes(tab))tab='home';
   PAGES.forEach(p=>document.getElementById('page-'+p).classList.toggle('active',p===tab));
   document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===tab));
   document.getElementById('tabs').classList.remove('show');
   if(tab==='shop')loadInventory();
+  if(tab==='under10k')setTimeout(function(){loadListings();},0);
   if(location.hash!=='#'+tab)history.replaceState(null,'','#'+tab);
   window.scrollTo({top:0,behavior:'instant'in document.documentElement.style?'instant':'auto'});
 }
-window.addEventListener('hashchange',()=>go(location.hash.replace('#','')||'home'));
-go(location.hash.replace('#','')||'home');
+function routeHash(){var h=location.hash.replace('#','')||'home';var m=h.match(/^under10k\/([A-Za-z0-9-]{8,64})$/);if(m){window.__u10Pending=m[1];go('under10k');return;}go(h);}
+window.addEventListener('hashchange',routeHash);
+routeHash();
 
 
 /* ---- lead submission ---- */
@@ -953,6 +1027,103 @@ document.getElementById('form-car').addEventListener('submit',async(e)=>{
   try{ await sendLead('help',payload); e.target.style.display='none'; document.getElementById('ok-car').style.display='block'; }
   catch(err){ console.error(err);msg.className='msg err';msg.textContent='Something went wrong. Please try again or call us.'; }
   finally{ btn.disabled=false;btn.textContent=lbl; }
+});
+
+
+/* ===== CARS UNDER $10K: published listings from Supabase auto_listings (managed in PointIQOS Auto) ===== */
+var U10=[],U10At=0,U10Busy=false,U10Sel=null,U10Idx=0;
+var U10_COLS='id,status,year,make,model,trim,price,mileage,vin,stock_number,body_style,exterior_color,interior_color,transmission,drivetrain,engine,fuel_type,title_status,features,description,condition_notes,photos,published_at,updated_at';
+function u10Title(v){return [v.year,v.make,v.model,v.trim].filter(Boolean).join(' ')||'Vehicle';}
+function u10Photos(v){return (Array.isArray(v.photos)?v.photos:[]).map(function(p){return p&&typeof p==='object'?p.path:null;}).filter(function(p){return /^[A-Za-z0-9-]{8,64}\/[A-Za-z0-9._-]{1,120}$/.test(String(p||''));});}
+/* photos live in a PRIVATE bucket: each one is downloaded through Supabase (RLS allows it only while the listing is published) */
+var U10Img={},U10ImgP={};
+function u10Load(path){if(U10Img[path])return Promise.resolve(U10Img[path]);if(U10ImgP[path])return U10ImgP[path];U10ImgP[path]=Promise.resolve().then(function(){if(!sb)throw new Error('client not loaded');return sb.storage.from('listing-photos').download(path);}).then(function(r){if(!r||r.error||!r.data)throw (r&&r.error)||new Error('no data');var u=URL.createObjectURL(r.data);U10Img[path]=u;return u;}).catch(function(e){delete U10ImgP[path];console.warn('listing photo unavailable',path,e);return '';});return U10ImgP[path];}
+function u10ImgTag(path,alt,extra){return '<img data-u10p="'+nesc(path)+'"'+(U10Img[path]?' src="'+U10Img[path]+'"':'')+' alt="'+nesc(alt)+'"'+(extra||'')+'>';}
+function u10Hydrate(root){(root||document).querySelectorAll('img[data-u10p]:not([src])').forEach(function(img){var p=img.getAttribute('data-u10p');u10Load(p).then(function(u){if(u)img.src=u;else img.remove();});});}
+function u10Status(v){var s=String(v.status||'available').toLowerCase();return (s==='pending'||s==='sold')?s:'available';}
+function u10StatusLabel(s){return s==='pending'?'Pending':s==='sold'?'Sold':'Available';}
+function u10Miles(v){return (v.mileage!=null&&v.mileage!=='')?Number(v.mileage).toLocaleString('en-US')+' mi':'';}
+async function loadListings(force){
+  if(U10Busy)return;
+  if(!force&&U10At&&(Date.now()-U10At)<60000){u10Render();u10OpenPending();return;}
+  U10Busy=true;
+  var grid=document.getElementById('u10Grid');if(grid&&!U10.length)grid.innerHTML='<p class="note">Loading vehicles&hellip;</p>';
+  try{
+    if(!sb)throw new Error('client not loaded');
+    var r=await sb.from('auto_listings').select(U10_COLS).eq('published',true).order('published_at',{ascending:false});
+    if(r.error)throw r.error;
+    var order={available:0,pending:1,sold:2};
+    U10=(r.data||[]).slice().sort(function(a,b){return order[u10Status(a)]-order[u10Status(b)];});
+    U10At=Date.now();window.__u10Err=false;
+  }catch(e){console.error('Cars Under $10K load failed',e);window.__u10Err=true;U10At=0;}
+  finally{U10Busy=false;}
+  u10Render();u10OpenPending();
+}
+function u10Render(){
+  var grid=document.getElementById('u10Grid'),empty=document.getElementById('u10Empty'),cnt=document.getElementById('u10Count'),msg=document.getElementById('u10EmptyMsg');
+  if(!grid)return;
+  var avail=U10.filter(function(v){return u10Status(v)!=='sold';}).length;
+  if(cnt)cnt.textContent=U10.length?(avail+' available'+(U10.length>avail?(' · '+(U10.length-avail)+' sold'):'')):'';
+  if(!U10.length){grid.innerHTML='';if(empty)empty.style.display='block';if(msg){if(window.__u10Err){msg.innerHTML='We&rsquo;re having trouble loading vehicles right now. <a href="#" onclick="loadListings(true);return false;" style="color:var(--teal-d);font-weight:700">Try again</a>.';}else{msg.innerHTML='New vehicles are on the way. <a href="#" onclick="go(\'shop\');return false;" style="color:var(--teal-d);font-weight:700">Tell us what you&rsquo;re looking for</a> and we&rsquo;ll scout it for you.';}}return;}
+  if(empty)empty.style.display='none';
+  grid.innerHTML=U10.map(function(v){
+    var st=u10Status(v),ph=u10Photos(v),id=nesc(v.id);
+    var img=ph.length?u10ImgTag(ph[0],u10Title(v)):'&#128663;';
+    var chips=[u10Miles(v),v.body_style,v.exterior_color].filter(Boolean).map(function(c){return '<span class="vchip">'+nesc(c)+'</span>';}).join('');
+    return '<div class="vcard u10-card'+(st==='sold'?' is-sold':'')+'" role="button" tabindex="0" onclick="openListing(\''+id+'\')" onkeydown="if(event.key===\'Enter\')openListing(\''+id+'\')"><div class="vcard-img">'+img+'<span class="u10-badge '+st+'">'+u10StatusLabel(st)+'</span></div><div class="vcard-b"><h3>'+nesc(u10Title(v))+'</h3><div class="vchips">'+chips+'</div><div class="vcard-price"><strong>'+money(v.price)+'</strong><span class="go" style="padding:0">View details &rarr;</span></div></div></div>';
+  }).join('');
+  u10Hydrate(grid);
+}
+function u10OpenPending(){var id=window.__u10Pending;if(!id)return;if(U10.some(function(v){return v.id===id;})){window.__u10Pending=null;openListing(id);}else if(U10At||window.__u10Err){window.__u10Pending=null;if(U10At){var n=document.getElementById('u10Notice');if(n){n.textContent='That vehicle is no longer listed \u2014 it may have sold. Here\u2019s what\u2019s available now.';n.style.display='block';}try{history.replaceState(null,'','#under10k');}catch(e){}}}}
+function u10Gallery(){
+  var v=U10Sel;if(!v)return '';var ph=u10Photos(v);
+  if(!ph.length)return '<div class="u10-main">&#128663;</div>';
+  if(U10Idx>=ph.length)U10Idx=0;
+  var nav=ph.length>1?'<button type="button" class="u10-nav prev" onclick="u10Step(-1)" aria-label="Previous photo">&#8249;</button><button type="button" class="u10-nav next" onclick="u10Step(1)" aria-label="Next photo">&#8250;</button><span class="u10-count">'+(U10Idx+1)+' / '+ph.length+'</span>':'';
+  var thumbs=ph.length>1?'<div class="u10-thumbs">'+ph.map(function(u,i){return '<button type="button" class="'+(i===U10Idx?'on':'')+'" onclick="u10Go('+i+')" aria-label="Photo '+(i+1)+'">'+u10ImgTag(u,'')+'</button>';}).join('')+'</div>':'';
+  return '<div class="u10-main">'+u10ImgTag(ph[U10Idx],u10Title(v)+' photo '+(U10Idx+1))+nav+'</div>'+thumbs;
+}
+function u10Step(d){var n=u10Photos(U10Sel||{}).length;if(!n)return;U10Idx=(U10Idx+d+n)%n;var g=document.getElementById('u10Gallery');if(g){g.innerHTML=u10Gallery();u10Hydrate(g);}}
+function u10Go(i){U10Idx=i;var g=document.getElementById('u10Gallery');if(g){g.innerHTML=u10Gallery();u10Hydrate(g);}}
+function openListing(id){
+  var v=U10.find(function(x){return x.id===id;});if(!v)return;U10Sel=v;U10Idx=0;
+  var st=u10Status(v);
+  var specs=[['Year',v.year],['Make',v.make],['Model',v.model],['Trim',v.trim],['Mileage',u10Miles(v)],['Body Style',v.body_style],['Exterior',v.exterior_color],['Interior',v.interior_color],['Transmission',v.transmission],['Drivetrain',v.drivetrain],['Engine',v.engine],['Fuel',v.fuel_type],['Title',v.title_status],['Stock #',v.stock_number],['VIN',v.vin]].filter(function(p){return p[1]!=null&&String(p[1]).trim()!=='';});
+  var feats=(Array.isArray(v.features)?v.features:[]).filter(Boolean);
+  var sub=[u10Miles(v),v.stock_number&&('Stock #'+v.stock_number)].filter(Boolean).join('  ·  ');
+  document.getElementById('u10Body').innerHTML='<div id="u10Gallery">'+u10Gallery()+'</div>'
+    +'<div class="u10-head"><div><span class="u10-badge '+st+'">'+u10StatusLabel(st)+'</span><h2 id="u10Title" style="margin-top:8px">'+nesc(u10Title(v))+'</h2></div><div class="u10-price">'+money(v.price)+'</div></div>'
+    +(sub?'<div class="u10-sub">'+nesc(sub)+'</div>':'')
+    +(specs.length?'<div class="u10-sec">Specifications</div><dl class="u10-specs">'+specs.map(function(p){return '<div><dt>'+nesc(p[0])+'</dt><dd>'+nesc(p[1])+'</dd></div>';}).join('')+'</dl>':'')
+    +(feats.length?'<div class="u10-sec">Features</div><div class="vchips">'+feats.map(function(f){return '<span class="vchip">'+nesc(f)+'</span>';}).join('')+'</div>':'')
+    +(v.description?'<div class="u10-sec">Description</div><div class="u10-text">'+nesc(v.description)+'</div>':'')
+    +(v.condition_notes?'<div class="u10-sec">Condition</div><div class="u10-text">'+nesc(v.condition_notes)+'</div>':'');
+  u10Hydrate(document.getElementById('u10Body'));
+  var f=document.getElementById('form-u10');f.style.display='';f.reset();document.getElementById('ok-u10').style.display='none';var m=document.getElementById('msg-u10');m.className='msg';m.textContent='';
+  var sold=st==='sold';
+  document.getElementById('u10InqH').textContent=sold?'This one has sold':'Interested in this vehicle?';
+  document.getElementById('u10InqNote').textContent=sold?'Tell us what you’re looking for and we’ll scout something similar for you.':(st==='pending'?'This vehicle has a pending sale. Send your info and we’ll let you know if it becomes available.':'Send your info and we’ll confirm availability and answer your questions.');
+  document.getElementById('u10Submit').textContent=sold?'Find Me Something Similar':'Inquire About This Vehicle';
+  document.getElementById('u10Modal').classList.remove('hidden');document.body.style.overflow='hidden';
+  try{history.replaceState(null,'','#under10k/'+v.id);}catch(e){}
+}
+function closeListing(){document.getElementById('u10Modal').classList.add('hidden');document.body.style.overflow='';U10Sel=null;try{if(/^#under10k\//.test(location.hash))history.replaceState(null,'','#under10k');}catch(e){}}
+document.addEventListener('keydown',function(e){if(U10Sel&&e.key==='Escape')closeListing();});
+document.getElementById('form-u10').addEventListener('submit',async function(e){
+  e.preventDefault();var msg=document.getElementById('msg-u10');msg.className='msg';msg.textContent='';
+  var d=collect(e.target);var v=U10Sel;if(!v)return;
+  if(!d.name){msg.className='msg err';msg.textContent='Please enter your name.';return;}
+  if(!d.phone&&!d.email){msg.className='msg err';msg.textContent='Please add a phone or email so we can reach you.';return;}
+  if(d.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)){msg.className='msg err';msg.textContent='Please enter a valid email address.';return;}
+  var st=u10Status(v),title=u10Title(v);
+  var payload={name:d.name,phone:d.phone||'',email:d.email||'',vehicle:title,
+    lookingFor:'VEHICLE INQUIRY — UNDER $10K — '+[title,v.stock_number&&('Stock #'+v.stock_number),v.vin&&('VIN '+v.vin),v.price!=null&&money(v.price),st!=='available'&&u10StatusLabel(st)].filter(Boolean).join(' · '),
+    message:d.note||'',listingId:v.id,listingTitle:title,listingPrice:(v.price!=null?v.price:''),listingVin:v.vin||'',listingStock:v.stock_number||'',listingStatus:st,
+    listingUrl:location.origin+location.pathname+'#under10k/'+v.id};
+  var btn=document.getElementById('u10Submit'),lbl=btn.textContent;btn.disabled=true;btn.textContent='Sending…';
+  try{await sendLead('help',payload);e.target.style.display='none';document.getElementById('ok-u10').style.display='block';}
+  catch(err){console.error(err);msg.className='msg err';msg.textContent='Something went wrong. Please try again or call us.';}
+  finally{btn.disabled=false;btn.textContent=lbl;}
 });
 
 /* ===== SELL / TRADE: two-step (vehicle incl VIN -> contact -> value emailed) ===== */
